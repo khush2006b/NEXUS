@@ -4,6 +4,8 @@
 
 A modern tech festival landing page built with React, TypeScript, and Tailwind CSS.
 
+**Live Demo**: https://nexus-blush-two.vercel.app
+
 ## How can I edit this code?
 
 There are several ways of editing your application.
