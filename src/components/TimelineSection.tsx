@@ -50,17 +50,17 @@ const scheduleData = [
 const getTypeStyles = (type: string) => {
   switch (type) {
     case 'keynote':
-      return 'bg-primary/10 border-primary/30 text-primary';
+      return 'bg-primary/10 border-primary/30 text-primary hover:bg-primary/15 hover:border-primary/50';
     case 'hackathon':
-      return 'bg-accent/10 border-accent/30 text-accent';
+      return 'bg-accent/10 border-accent/30 text-accent hover:bg-accent/15 hover:border-accent/50';
     case 'workshop':
-      return 'bg-secondary/10 border-secondary/30 text-secondary';
+      return 'bg-secondary/10 border-secondary/30 text-secondary hover:bg-secondary/15 hover:border-secondary/50';
     case 'break':
-      return 'bg-muted border-border text-muted-foreground';
+      return 'bg-muted/60 border-border text-muted-foreground hover:bg-muted/80';
     case 'deadline':
-      return 'bg-destructive/10 border-destructive/30 text-destructive';
+      return 'bg-destructive/10 border-destructive/30 text-destructive hover:bg-destructive/15 hover:border-destructive/50';
     default:
-      return 'bg-muted border-border text-muted-foreground';
+      return 'bg-muted/60 border-border text-muted-foreground hover:bg-muted/80';
   }
 };
 
@@ -70,6 +70,12 @@ const TimelineSection = () => {
   const timelineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) return;
+
     const ctx = gsap.context(() => {
       // Heading animation
       gsap.fromTo(
@@ -183,7 +189,7 @@ const TimelineSection = () => {
         {/* Timeline */}
         <div ref={timelineRef} className="relative">
           {/* Vertical line for mobile */}
-          <div className="timeline-line absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-secondary to-accent origin-top hidden md:block" />
+          <div className="timeline-line absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-secondary to-accent origin-top md:hidden" />
 
           {/* Schedule grid */}
           <div className="grid md:grid-cols-3 gap-8">
@@ -201,14 +207,14 @@ const TimelineSection = () => {
                 </div>
 
                 {/* Events list */}
-                <div className="space-y-3 pl-4 md:pl-0">
+                <div className="space-y-3 pl-10 md:pl-0">
                   {day.events.map((event, eventIndex) => {
                     const typeStyles = getTypeStyles(event.type);
                     
                     return (
                       <div
                         key={eventIndex}
-                        className={`event-item p-4 rounded-lg border backdrop-blur-sm transition-all duration-300 hover:scale-[1.02] cursor-pointer ${typeStyles}`}
+                        className={`event-item p-4 rounded-lg border backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-[1.02] motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 ${typeStyles}`}
                       >
                         <div className="flex items-start gap-3">
                           <div className="flex-shrink-0 w-8 h-8 rounded-md bg-current/10 flex items-center justify-center">
